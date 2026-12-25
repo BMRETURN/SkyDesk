@@ -3,7 +3,7 @@
 > **不换壁纸、不抢主屏、零敏感权限。把真实的城市天气，变成活在 macOS 窗口边缘的微气候与物理玩具。**
 
 - 纯原生 **Swift + AppKit + SwiftUI + CoreGraphics** 构建（打包仅 **~2.7 MB**，无 Electron / WebView）
-- **完全免费开源**，已预置 Mac App Store 沙盒与隐私清单配置，可直接签名提交免费上架（¥0）
+- **完全免费开源**，前往 [Releases 页面](https://github.com/BMRETURN/SkyDesk/releases/latest) 即可直接下载 `.app` 解压运行
 
 ---
 
@@ -54,26 +54,26 @@
 
 ---
 
-## 本地编译与打包
+## 下载与使用
+
+### 方式一：直接下载（推荐）
+1. 前往 [GitHub Releases](https://github.com/BMRETURN/SkyDesk/releases/latest) 下载 `SkyDesk-1.0.0-macOS.zip` 并解压；
+2. 将 `SkyDesk.app` 拖入 `/Applications`（应用程序）文件夹；
+3. 双击运行即可在屏幕右上角菜单栏看到实时天气与控制面板（若首次打开提示“无法验证开发者”，在「系统设置 → 隐私与安全性」中点击 **仍要打开**，或在终端执行 `xattr -cr /Applications/SkyDesk.app` 即可）。
+
+> 将 `SkyDesk.app` 放入 `/Applications` 后，可在菜单栏「偏好」中开启 **开机自动启动**。
+
+### 方式二：本地源码编译
 
 需要 macOS 14.0+ 及 Apple Swift 工具链（Swift 5.9+ / 6.x）：
 
 ```bash
+git clone https://github.com/BMRETURN/SkyDesk.git
+cd SkyDesk
 chmod +x Scripts/build_app.sh
 ./Scripts/build_app.sh
 open SkyDesk.app
 ```
-
-> 如需启用「开机自动启动」，建议将生成的 `SkyDesk.app` 拖入 `/Applications`（应用程序）文件夹后在偏好设置中开启。
-
----
-
-## 上架 Mac App Store（免费 ¥0）
-
-仓库 `AppStore/` 目录已备好完整沙盒与合规文件：
-- `AppStore/SkyDesk.entitlements`（App Sandbox + Outgoing Network + Location）
-- `AppStore/PrivacyInfo.xcprivacy`（Privacy Manifest，声明无广告追踪）
-- 详细提交步骤见：[AppStore/APP_STORE_CHECKLIST.md](./AppStore/APP_STORE_CHECKLIST.md)
 
 ---
 
@@ -83,10 +83,6 @@ open SkyDesk.app
 SkyDesk/
 ├── Package.swift
 ├── Scripts/build_app.sh                 # 一键编译 Release 并生成 SkyDesk.app + AppIcon.icns
-├── AppStore/
-│   ├── SkyDesk.entitlements             # Mac App Store 沙盒权限
-│   ├── PrivacyInfo.xcprivacy            # Apple 隐私清单
-│   └── APP_STORE_CHECKLIST.md           # 免费上架指引
 ├── docs/media/                          # 演示视频与效果截图
 └── Sources/SkyDesk/
     ├── App/                             # 入口、状态协调、全局快捷键 (⌃⌥W)
